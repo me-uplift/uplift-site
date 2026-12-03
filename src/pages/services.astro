@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
 import OfferArt from '../components/OfferArt.astro';
 import { BLOOM_FORM_URL } from '../lib/links.js';
+import { PRICES } from '../lib/pricing.js';
 
 const title = 'Services and Pricing | Uplift Digital Studio';
 const description = 'Flat monthly rates for social media management, UGC creator campaigns, web and SEO, and the Studio Pass, your fractional digital team.';
@@ -33,9 +34,9 @@ const passIncludes = [
 ];
 
 const plans = [
-  { name: 'Essentials', price: '$600', features: ['9 posts and 9 stories', '1 platform', 'Caption writing'] },
-  { name: 'Growth', price: '$800', featured: true, features: ['16 posts and 16 stories', '2 platforms', 'Comment-triggered DM automation'] },
-  { name: 'Full Digital', price: '$1,100', features: ['20 posts and 20 stories', 'Live engagement management', 'Priority communication'] },
+  { name: 'Essentials', price: PRICES.essentials, features: ['9 posts and 9 stories', '1 platform', 'Caption writing'] },
+  { name: 'Growth', price: PRICES.growth, featured: true, builds: 'Essentials', features: ['16 posts and 16 stories', '2 platforms', 'Comment-triggered DM automation'] },
+  { name: 'Full Digital', price: PRICES.fullDigital, builds: 'Growth', features: ['20 posts and 20 stories', 'Live engagement management', 'Priority communication'] },
 ];
 
 const ugcSteps = [
@@ -135,7 +136,7 @@ const faqCols = [faqs.slice(0, 5), faqs.slice(5)];
             <li><svg class="check-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>{item}</li>
           ))}
         </ul>
-        <p class="sp-price"><span class="sp-price-num">$1,900</span><span class="sp-price-mo">/month</span></p>
+        <p class="sp-price"><span class="sp-price-num">{PRICES.studioPass}</span><span class="sp-price-mo">/month</span></p>
         <a href={BLOOM_FORM_URL} target="_blank" rel="noopener noreferrer" class="btn btn-light sp-card-cta">Apply for the Studio Pass<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
@@ -154,6 +155,7 @@ const faqCols = [faqs.slice(0, 5), faqs.slice(5)];
             <h3 class="svc-plan-name">{p.name}</h3>
             <p class="svc-plan-price">{p.price}</p>
             <p class="svc-plan-per">per month</p>
+            {p.builds && <p class="svc-plan-builds">Everything in {p.builds}, plus:</p>}
             <ul class="svc-plan-features">
               {p.features.map((f) => (
                 <li><svg class="check-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>{f}</li>

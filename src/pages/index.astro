@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
 import OfferArt from '../components/OfferArt.astro';
 import { BLOOM_FORM_URL } from '../lib/links.js';
+import { PRICES } from '../lib/pricing.js';
 
 const title = 'Uplift Digital Studio — Premium Social Media Management';
 const description = "Uplift Digital Studio is a bilingual social media management and UGC agency for premium brands. Done-for-you content strategy, community management, and creator-led content in English and Spanish.";
@@ -225,7 +226,7 @@ const offers = [
       <div class="sp-left reveal">
         <h2 class="sec-h2">The Studio Pass</h2>
         <p class="sp-tagline">Your fractional digital team.</p>
-        <p class="sp-price"><span class="sp-price-num">$1,900</span><span class="sp-price-mo">/month</span></p>
+        <p class="sp-price"><span class="sp-price-num">{PRICES.studioPass}</span><span class="sp-price-mo">/month</span></p>
         <p class="sp-sub">An on-demand digital strategist with the value of a senior hire and none of the commitment.</p>
         <div class="sp-actions">
           <a href={BLOOM_FORM_URL} target="_blank" rel="noopener noreferrer" class="btn btn-light">Apply for the Studio Pass<span class="sr-only"> (opens in a new tab)</span></a>

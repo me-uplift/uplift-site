@@ -1126,7 +1126,8 @@ a.arch-word:focus-visible {
   flex-direction: column;
   color: var(--ink);
 }
-.svc-plan.is-featured { border-top: 4px solid var(--purple); }
+/* Padding drops by the extra 3px of border so content lines up with the other cards */
+.svc-plan.is-featured { border-top: 4px solid var(--purple); padding-top: 41px; }
 .svc-plan-name { font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px; }
 .svc-plan-price {
   font-size: 64px;
@@ -1136,6 +1137,8 @@ a.arch-word:focus-visible {
   color: var(--ink);
 }
 .svc-plan-per { font-size: 14px; margin: 8px 0 28px; }
+/* "Everything in X, plus:" line above the features on higher tiers */
+.svc-plan-builds { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink); margin-bottom: 14px; }
 .svc-plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .svc-plan-features li { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.4; color: var(--ink); }
 .svc-plan-features .check-icon circle { fill: var(--lavender); }
@@ -1348,6 +1351,7 @@ a.arch-word:focus-visible {
   .portal { height: auto; padding-top: 64px; }
   .portal-window { position: relative; top: auto; }
   .svc-plan { padding: 32px 24px; }
+  .svc-plan.is-featured { padding-top: 29px; }
   .svc-addons { padding: 20px; }
   .svc-addon-row { padding: 18px; }
   .svc-ugc-price { padding: 20px; }
